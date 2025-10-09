@@ -5,23 +5,38 @@ export default function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const hero = document.querySelector(".hero");
-      if (!hero) return;
+  const handleScroll = () => {
+    const hero = document.querySelector(".hero");
+    if (!hero) {return};
 
-      const heroTop = hero.offsetTop;
-      const heroHeight = hero.offsetHeight;
-      const scrolled = window.scrollY - heroTop;
-      const progress = Math.max(0, Math.min(scrolled / heroHeight, 1));
+    // Disable scroll animation for small screens
+    if (window.innerWidth <= 768) {
+      setScrollProgress(0);
+      return;
+    }
 
-      setScrollProgress(progress);
-    };
+    const heroTop = hero.offsetTop;
+    const heroHeight = hero.offsetHeight;
+    const scrolled = window.scrollY - heroTop;
+    const progress = Math.max(0, Math.min(scrolled / heroHeight, 1));
+    setScrollProgress(progress);
+  };
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
+  // Trigger once initially
+  handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  // Add listeners
+  window.addEventListener("scroll", handleScroll);
+  window.addEventListener("resize", handleScroll);
+
+  // Cleanup
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+    window.removeEventListener("resize", handleScroll);
+  };
+}, []);
+
+
 
   return (
     <div className="app">
@@ -39,8 +54,18 @@ export default function App() {
             className="hero-img"
           />
           <div className="hero-overlay">
-            <h1>46 Hours of Non-Stop Praise & Worship</h1>
-            <p>00:00 (GMT+1) Oct 8 – 19:00 (GMT+1) Oct 10, 2025</p>
+            <span className="overlay-badge">The Esther Generation Presents</span>
+            <h1>46 Hours of Unstoppable Praise & Celebration</h1>
+            <div className="date-badge">
+              <span className="date-icon">📅</span>
+              <span>Oct 8 - Oct 10, 2025</span>
+            </div>
+            <p style={{ marginBottom: "0.5rem", fontSize: "0.9rem", fontWeight: "600", color: "#ffd700" }}>
+              A Day of Book Launching, Thanksgiving and Joy
+            </p>
+            <p style={{ marginBottom: "1.5rem", fontSize: "0.85rem" }}>
+              Join us as we celebrate Bukola Alla's birthday
+            </p>
             <div className="hero-buttons">
               <a
                 href="https://us06web.zoom.us/j/89475928384?pwd=p1BitJiEbjK4m8ghVg8FtUeMM8hwQM.1"
@@ -48,6 +73,7 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="btn zoom"
               >
+                <span className="btn-icon">🎥</span>
                 Join on Zoom
               </a>
               <a
@@ -56,6 +82,7 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="btn site"
               >
+                <span className="btn-icon">🌐</span>
                 Visit DrBukola.com
               </a>
             </div>

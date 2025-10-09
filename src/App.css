@@ -13,31 +13,27 @@ html, body {
 }
 
 /* HERO SCROLL LOCK EFFECT */
+/* HERO SCROLL LOCK EFFECT */
 .hero {
   position: relative;
-  height: 120vh;
+  height: 150vh;
   overflow: hidden;
 }
-
 .hero-image-wrapper {
   position: sticky;
   top: 0;
-  width: 100%;
   height: 100vh;
+  width: 100%;
   overflow: hidden;
 }
-
 .hero-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover; /* fills the screen fully */
-  object-position: center;
+  height: 120%;
+  object-fit: cover;
+  object-position: center 25%;
   filter: brightness(70%);
   transition: transform 0.3s ease-out, opacity 0.3s ease-out;
-  background-color: #000;
 }
-
-
 .hero-overlay {
   position: absolute;
   bottom: 8%;
@@ -54,20 +50,17 @@ html, body {
   box-shadow: 0 4px 15px rgba(0,0,0,0.2);
   border: 1px solid rgba(255,255,255,0.15);
 }
-
 .hero-overlay h1 {
   font-size: 1.8rem;
   margin-bottom: 0.8rem;
   text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
   font-weight: 600;
 }
-
 .hero-overlay p {
   font-size: 0.95rem;
   margin-bottom: 1rem;
   opacity: 0.95;
 }
-
 .overlay-badge {
   display: inline-block;
   background: rgba(255,255,255,0.25);
@@ -81,7 +74,6 @@ html, body {
   border: 1px solid rgba(255,255,255,0.3);
   animation: pulse 2s infinite;
 }
-
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.7; }

@@ -144,7 +144,7 @@ export default function App() {
         <h2>Watch Live</h2>
         <div className="video-container">
           <iframe
-            src="https://www.youtube.com/embed/LIVE_STREAM_ID"
+            src="https://www.youtube.com/embed/atalP2BpnV4"
             title="46 Hours of Praise Live Stream"
             frameBorder="0"
             allowFullScreen
